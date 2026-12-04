@@ -59,6 +59,10 @@ With `m = 2`:
 
 Writing every rule in this one form means any rule table can be handled by the same formula.
 
+![How one step works](docs/one_step.gif)
+
+This is the original Collatz function running on input 7. It walks through two steps in detail (choose a row of the rule table by the residue, evaluate the formula, get the next n), then fast-forwards to 1.
+
 ---
 
 ## 3. Program Encoding
@@ -164,6 +168,8 @@ n mod 6:   0    0    0   2    0   4   0   2   3
 There are five steps from residue 0, so the output is `5` (out of 9 total steps).
 
 The extra 2 in the input acts as a **pen**. As long as at least one 2 is present when a 3 is removed, n is divisible by 6 and the step is counted. The last remaining pen is cleaned up as 2 → 3 → 1 without being counted.
+
+![The addition program](docs/addition.gif)
 
 ### 5.3 Multiplication
 
