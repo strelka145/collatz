@@ -19,6 +19,7 @@
 ##
 ## <program> may be a decimal number such as 20669988108, or an expression
 ## such as 2^2*3*7^6*11^4 or 2^5*3^4+1 (the same goes for the input n).
+## Prefix a file path with @ to read the number from a file: @multiply_program.txt
 ##
 ## Exit codes: 0 = reached 1 / 2 = cycle detected / 3 = undecided (step limit) / 1 = error
 
@@ -81,8 +82,18 @@ proc parseProduct(s: string): BigInt =
 
 proc parseProgramNumber(s: string): BigInt =
   ## accepts "20669988108", "2^2*3*7^6*11^4", "2^5*3^4+1", etc.
+  ## "@path" reads the number (or expression) from a file instead. This avoids
+  ## command-line length limits (32,767 characters on Windows).
+  var text = s
+  if text.startsWith("@"):
+    let path = text[1..^1]
+    if not fileExists(path):
+      raise newException(ValueError, "file not found: " & path)
+    text = readFile(path)
+  text = text.multiReplace((" ", ""), ("\n", ""), ("\r", ""), ("\t", ""))
+  if text.len == 0: raise newException(ValueError, "empty number")
   result = zero
-  for t in s.replace(" ", "").split('+'):
+  for t in text.split('+'):
     result = result + parseProduct(t)
 
 # ---------- decode / encode ----------
@@ -336,7 +347,10 @@ proc usage() =
   collatz show     <program>
   collatz encode   <m> <a0> <b0> <a1> <b1> ...
   collatz fractran <p/q> <p/q> ...
-  collatz compile  <file.machine>"""
+  collatz compile  <file.machine>
+
+<program> and <n> accept decimal numbers, expressions like 2^5*3^4+1,
+or @file to read the number from a file."""
 
 proc main(): int =
   let args = commandLineParams()

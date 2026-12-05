@@ -52,10 +52,10 @@ n ← ⌊(a_r · n + b_r) / m⌋
 
 With `m = 2`:
 
-| Residue | Rule | Meaning |
-|---|---|---|
-| 0 (even) | ⌊(1·n + 0) / 2⌋ | n/2 |
-| 1 (odd) | ⌊(6·n + 2) / 2⌋ | 3n + 1 |
+| Residue r | a_r | b_r | Rule | Meaning |
+|---|---|---|---|---|
+| 0 (even) | 1 | 0 | ⌊(1·n + 0) / 2⌋ | n/2 |
+| 1 (odd) | 6 | 2 | ⌊(6·n + 2) / 2⌋ | 3n + 1 |
 
 Writing every rule in this one form means any rule table can be handled by the same formula.
 
@@ -179,9 +179,15 @@ Input:   2^(x+2) × 3^y + 1
 Output:  x × y
 ```
 
+```sh
+./collatz run @multiply_program.txt "4*2^7*3^6+1"    # 7 × 6 → 42
+```
+
 This uses `m = 120` and the "low digits as control state" technique described below (→ [6.3](#63-low-digits-as-control-state)). Verified on cases such as 7×6 = 42 and 12×9 = 108.
 
 ![The multiplication program](docs/multiplication.gif)
+
+This is 2 × 3. Each time one y moves into scratch, one cell of the grid fills in; repeating this x times builds an x × y rectangle. The run takes 23 steps in total, but only 6 of them are counted.
 
 ### 5.4 Programs that don't halt
 
@@ -372,6 +378,7 @@ nim c -d:release collatz.nim
 ```
 
 - `<program>` and `<n>` can be written in decimal or as expressions such as `2^2*3*7^6*11^4` or `2^5*3^4+1`.
+- Prefix a path with `@` to read the number from a file (e.g. `@multiply_program.txt`). Huge numbers like the multiplication program exceed the Windows command-line limit (32,767 characters), so use this form for them.
 - `--trace`: print the sequence of residues and the total number of steps.
 - `--values`: print n at every step.
 - `--max=N`: step limit (default 1,000,000).
