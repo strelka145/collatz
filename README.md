@@ -181,6 +181,8 @@ Output:  x × y
 
 This uses `m = 120` and the "low digits as control state" technique described below (→ [6.3](#63-low-digits-as-control-state)). Verified on cases such as 7×6 = 42 and 12×9 = 108.
 
+![The multiplication program](docs/multiplication.gif)
+
 ### 5.4 Programs that don't halt
 
 | Program | Rule | Behavior |
